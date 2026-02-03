@@ -37,12 +37,15 @@ export class WebpackObfuscatorPlugin {
      */
     private static readonly baseIdentifiersPrefix: string = 'a';
 
+    public includes: string[] = [];
     public excludes: string[] = [];
 
     constructor(
         public options: WebpackObfuscatorOptions = {},
+        includes?: string | string[],
         excludes?: string | string[]
     ) {
+        this.includes = this.includes.concat(includes || []);
         this.excludes = this.excludes.concat(excludes || []);
     }
 
@@ -125,6 +128,12 @@ export class WebpackObfuscatorPlugin {
     }
 
     private shouldExclude(filePath: string): boolean {
+        if (
+            this.includes.length > 0 &&
+            multimatch(filePath, this.includes).length === 0
+        ) {
+            return true
+        }
         return multimatch(filePath, this.excludes).length > 0
     }
 

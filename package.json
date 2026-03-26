@@ -1,17 +1,9 @@
 {
-    "name": "webpack-obfuscator",
+    "name": "@bob-packages/webpack-obfuscator-mod",
     "version": "3.6.0",
-    "description": "javascript-obfuscator plugin for Webpack@5",
-    "keywords": [
-        "obfuscator",
-        "obfuscation",
-        "uglify",
-        "crush",
-        "code protection",
-        "javascript obfuscator",
-        "js obfuscator",
-        "webpack obfuscator"
-    ],
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "dependencies": {
@@ -34,10 +26,6 @@
         "webpack": "^5.97.1",
         "webpack-cli": "^6.0.1"
     },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/javascript-obfuscator/webpack-obfuscator.git"
-    },
     "scripts": {
         "setup": "npm install",
         "build": "npx tsc",
@@ -47,13 +35,5 @@
         "test:coverage": "npm run build && jest --coverage",
         "test:plugin": "npm run build && npx webpack --config test/config/javascript-obfuscator-plugin.config.js",
         "test:loader": "npm run build && npx webpack --config test/config/javascript-obfuscator-loader.config.js"
-    },
-    "author": {
-        "name": "Timofey Kachalov"
-    },
-    "license": "BSD-2-Clause",
-    "funding": {
-        "type": "opencollective",
-        "url": "https://opencollective.com/javascript-obfuscator"
     }
 }
